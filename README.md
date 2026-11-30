@@ -15,6 +15,25 @@ A modern, responsive personal portfolio built with **Angular 19**, **Tailwind CS
 - **Scroll-to-top button** that appears after scrolling
 - **Fully responsive** layout with a dark, cinematic theme and cyan accents
 - **Accessibility-minded** markup with ARIA labels, focus rings, and reduced-motion-friendly transitions
+- **Featured projects grid** with live demo/source links, technology tags, and staggered scroll animations
+
+---
+
+## 📦 Featured Projects
+
+| Project | Description | Stack | Links |
+| --- | --- | --- | --- |
+| **Belles Rental Management** | Rental management system for a retail business — items, bookings, availability, and customer rental workflows | Angular, Node.js, MongoDB | [Live](https://belles-rental.vercel.app/) · [Code](https://github.com/Shanushajahan707/belles-rental) |
+| **Belles Avenue** | Fashion and beauty shop with digital billing integration | Angular, Tailwind CSS | [Live](https://bellesavenue.vercel.app) · [Code](https://github.com/Shanushajahan707/digitalbilling-frontend) |
+| **Expense Tracker** | Personal finance and expense tracking app | Angular, Node.js, MongoDB | [Live](https://myexpenses1.vercel.app/) · [Code](https://github.com/avenuesbeautyhub/expenses) |
+| **Live Streaming Platform** | One-to-many live streaming using WebRTC | Angular, Node.js | [Live](https://capture-live.vercel.app/) · [Code](https://github.com/Shanushajahan707/Live-Stream-Frontend) |
+| **Weather App** | Real-time weather application | Angular, OpenWeather API | [Live](https://weather-touch.vercel.app/login) · [Code](https://github.com/Shanushajahan707/Weather-App-Frontend) |
+| **E-Commerce Platform** | E-commerce site with OTP auth and payment integration | Angular, Node.js, MongoDB | [Live](https://onlineecart.onrender.com) · [Code](https://github.com/Shanushajahan707/Ecommerce-Ecart) |
+| **MEAN Auth App** | Secure authentication with JWT and NgRx | Angular, Node.js, MongoDB | [Code](https://github.com/Shanushajahan707/Mean-Auth-App) |
+| **Netflix Clone** | Netflix-like streaming UI | Angular | [Code](https://github.com/Shanushajahan707/Netflix-Clone-Angular) |
+| **Welfare Organization System** | Management system for welfare organizations in Kerala | MEAN stack | [Code](https://github.com/Shanushajahan707/Welfare_organization_management_system) |
+
+Project data (title, description, image, links, order) lives in `src/app/component/myprojects/myprojects.component.ts` — reorder the `projects` array to change the display order.
 
 ---
 
@@ -27,7 +46,7 @@ A modern, responsive personal portfolio built with **Angular 19**, **Tailwind CS
 | Styling | Tailwind CSS 4, PostCSS, Autoprefixer |
 | Animations | AOS (Animate On Scroll) |
 | Icons | Font Awesome 6 |
-| Fonts | Google Fonts — Delius Unicase |
+| Fonts | Google Fonts — Inter, Sora, JetBrains Mono |
 | Testing | Karma + Jasmine |
 
 ---
@@ -91,12 +110,12 @@ Open [http://localhost:4200](http://localhost:4200). The app reloads automatical
 ## 🏗️ Building
 
 ```bash
-npm run build
-# or
-ng build
+npm run build      # production build
+npm run watch      # rebuild on file changes (dev)
+npm start          # dev server with live reload
 ```
 
-The production build is written to `dist/portfolio/` with output hashing and optimization enabled.
+The production build is written to `dist/portfolio/browser/` (Angular `application` builder) with output hashing and optimization enabled.
 
 To preview the production build locally:
 
@@ -127,7 +146,7 @@ Most content is data-driven and easy to update:
 - **Hero text, roles, and social links** — `src/app/component/herosession/herosession.component.html`
 - **About copy and quick info** — `src/app/component/about/about.component.html`
 - **Contact details and socials** — `src/app/component/footer/footer.component.html` and `src/app/component/navbar/navbar.component.html`
-- **CV download** — replace `public/Resume.pdf` and update `pdflocation` in `src/app/component/herosession/herosession.component.ts`
+- **CV download** — the hero "Download CV" button points to `pdflocation` in `src/app/component/herosession/herosession.component.ts` (currently a Google Drive direct-download link). `public/Resume.pdf` is also bundled as a fallback asset
 - **Theme colors** — `tailwind.config.ts` and the utility classes in the component templates
 - **Fonts** — `src/index.html`
 
