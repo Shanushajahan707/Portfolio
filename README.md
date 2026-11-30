@@ -13,8 +13,11 @@ A modern, responsive personal portfolio built with **Angular 19**, **Tailwind CS
 - **Contact footer** with email CTA and social profiles
 - **Sticky navbar** with smooth scrolling, active-section awareness, and a mobile menu
 - **Scroll-to-top button** that appears after scrolling
+- **Dark "Midnight" / warm "Ember" theme toggle** persisted in `localStorage`, with a pre-paint script to avoid theme flashes
+- **Visitor counter** in the footer powered by CounterAPI (configurable via env vars)
 - **Fully responsive** layout with a dark, cinematic theme and cyan accents
 - **Accessibility-minded** markup with ARIA labels, focus rings, and reduced-motion-friendly transitions
+- **SEO-ready** — meta/OG/Twitter tags, JSON-LD structured data, `robots.txt`, and `sitemap.xml`
 - **Featured projects grid** with live demo/source links, technology tags, and staggered scroll animations
 
 ---
@@ -55,7 +58,9 @@ Project data (title, description, image, links, order) lives in `src/app/compone
 
 ```text
 portfolio/
-├── public/                     # Static assets (images, CV, favicon)
+├── public/                     # Static assets (images as WebP, CV, favicon, robots.txt, sitemap.xml)
+├── scripts/
+│   └── sync-env.mjs            # Generates src/environments/environment.ts from .env / process.env
 │   └── Resume.pdf              # CV served by the hero section
 ├── src/
 │   ├── app/
@@ -86,6 +91,24 @@ portfolio/
 - **Node.js** 18.19+ or 20.11+
 - **npm** 9+
 - Angular CLI 19 (optional, but recommended)
+
+### Environment variables
+
+The visitor counter is configured through environment variables. Copy `.env.example` to `.env` and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Description |
+| --- | --- |
+| `COUNTER_API_KEY` | CounterAPI key from https://counterapi.dev (leave empty to hide the counter) |
+| `COUNTER_WORKSPACE` | Your CounterAPI workspace name |
+| `COUNTER_NAME` | Counter identifier (e.g. `portfolio-visits`) |
+
+`scripts/sync-env.mjs` runs automatically before `npm start`, `npm run build`, `npm run watch`, and `npm test`, generating `src/environments/environment.ts`. Both `.env` and the generated file are gitignored.
+
+On **Vercel**, add the same variables under *Project → Settings → Environment Variables* — `process.env` values take precedence over `.env` at build time, so no `.env` file is needed there.
 
 ### Installation
 
@@ -147,7 +170,8 @@ Most content is data-driven and easy to update:
 - **About copy and quick info** — `src/app/component/about/about.component.html`
 - **Contact details and socials** — `src/app/component/footer/footer.component.html` and `src/app/component/navbar/navbar.component.html`
 - **CV download** — the hero "Download CV" button points to `pdflocation` in `src/app/component/herosession/herosession.component.ts` (currently a Google Drive direct-download link). `public/Resume.pdf` is also bundled as a fallback asset
-- **Theme colors** — `tailwind.config.ts` and the utility classes in the component templates
+- **Visitor counter** — `COUNTER_API_KEY`, `COUNTER_WORKSPACE`, `COUNTER_NAME` in `.env` (see Environment variables above)
+- **Theme colors** — palette tokens in `@theme` and semantic surface vars in `src/styles.css`; light/dark values under `html[data-theme="ember"]`
 - **Fonts** — `src/index.html`
 
 ---

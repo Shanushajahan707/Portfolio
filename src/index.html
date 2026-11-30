@@ -1,15 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <title>Shanu Shajahan — Full-Stack Developer</title>
+    <script>
+      (function () {
+        var theme = localStorage.getItem("portfolio-theme");
+        if (theme === "light") theme = "ember";
+        if (theme !== "dark" && theme !== "ember") theme = "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>Shanu Shajahan — Full-Stack Developer </title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080D1A" />
+    <meta name="theme-color" content="#080D1A" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#17120E" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
-      content="Shanu Shajahan — MEAN stack developer building modern, scalable web applications with Angular, Node.js, Express, MongoDB, and TypeScript."
+      content="Shanu Shajahan — MEAN stack developer building modern, scalable web applications with Angular, Node.js, Express, MongoDB, and TypeScript. View projects, skills, and get in touch."
     />
+    <meta
+      name="keywords"
+      content="Shanu Shajahan, full stack developer, MEAN stack, Angular developer, Node.js developer, MongoDB, portfolio, web developer Kerala"
+    />
+    <meta name="author" content="Shanu Shajahan" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://buildwithme-nu.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Shanu Shajahan — Portfolio" />
+    <meta property="og:title" content="Shanu Shajahan — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="MEAN stack developer building modern, scalable web applications with Angular, Node.js, Express, MongoDB, and TypeScript."
+    />
+    <meta property="og:url" content="https://buildwithme-nu.vercel.app/" />
+    <meta property="og:image" content="https://buildwithme-nu.vercel.app/hero_image.webp" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Shanu Shajahan — Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="MEAN stack developer building modern, scalable web applications with Angular, Node.js, Express, MongoDB, and TypeScript."
+    />
+    <meta name="twitter:image" content="https://buildwithme-nu.vercel.app/hero_image.webp" />
+
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,6 +65,35 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
     />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shanu Shajahan",
+        "url": "https://buildwithme-nu.vercel.app/",
+        "image": "https://buildwithme-nu.vercel.app/portfolio-person-img.jpeg",
+        "jobTitle": "Full-Stack Developer",
+        "description": "MEAN stack developer building modern, scalable web applications with Angular, Node.js, Express, MongoDB, and TypeScript.",
+        "email": "mailto:shanushajahan707@gmail.com",
+        "sameAs": [
+          "https://github.com/Shanushajahan707",
+          "https://www.linkedin.com/in/shanushajahan/",
+          "https://www.facebook.com/shanu.shajahan.336/",
+          "https://www.instagram.com/____shxnu/"
+        ],
+        "knowsAbout": [
+          "Angular",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "TypeScript",
+          "JavaScript",
+          "Tailwind CSS"
+        ]
+      }
+    </script>
   </head>
   <body>
     <app-root></app-root>

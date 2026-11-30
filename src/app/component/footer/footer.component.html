@@ -228,12 +228,12 @@
             class="group flex flex-col items-center justify-center rounded-2xl border border-hairline/70 bg-night-soft/40 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent-violet/25 hover:bg-accent-violet/[0.05]"
           >
             <span
-              class="flex h-11 w-11 items-center justify-center rounded-xl bg-surface/60 text-muted transition-all duration-300 group-hover:scale-105 group-hover:bg-accent-violet/10 group-hover:text-[#c4b5fd]"
+              class="flex h-11 w-11 items-center justify-center rounded-xl bg-surface/60 text-muted transition-all duration-300 group-hover:scale-105 group-hover:bg-accent-violet/10 group-hover:text-accent-violet-soft"
             >
               <i class="fab fa-instagram text-lg" aria-hidden="true"></i>
             </span>
             <span
-              class="mt-3 text-[11px] font-medium text-muted/80 transition-colors group-hover:text-[#c4b5fd]"
+              class="mt-3 text-[11px] font-medium text-muted/80 transition-colors group-hover:text-accent-violet-soft"
             >
               Instagram
             </span>
@@ -397,17 +397,28 @@
           </p>
         </div>
 
-        <button
-          type="button"
-          (click)="scrollToTop()"
-          class="btn btn-ghost btn-sm group self-center sm:self-auto"
-        >
-          Back to top
-          <i
-            class="fas fa-arrow-up text-[10px] transition-transform duration-300 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          ></i>
-        </button>
+        <div class="flex items-center gap-3 self-center sm:self-auto">
+          <span
+            *ngIf="visitorCount !== null"
+            class="inline-flex items-center gap-2 rounded-full border border-hairline/70 bg-night-soft/50 px-3.5 py-1.5 font-mono text-[11px] text-muted"
+            aria-label="Total portfolio visits"
+          >
+            <i class="fas fa-eye text-[10px] text-accent-teal" aria-hidden="true"></i>
+            {{ visitorCount | number }} visits
+          </span>
+
+          <button
+            type="button"
+            (click)="scrollToTop()"
+            class="btn btn-ghost btn-sm group"
+          >
+            Back to top
+            <i
+              class="fas fa-arrow-up text-[10px] transition-transform duration-300 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            ></i>
+          </button>
+        </div>
       </div>
     </div>
   </div>
