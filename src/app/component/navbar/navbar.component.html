@@ -76,6 +76,25 @@
       </div>
     </div>
 
+    <!-- ==================== THEME TOGGLE ==================== -->
+    <button
+      type="button"
+      (click)="toggleTheme()"
+      class="group flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface/40 text-muted backdrop-blur-xl transition-all duration-300 hover:border-accent-teal/30 hover:bg-accent-teal/[0.06] hover:text-accent-teal focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal/50"
+      [attr.aria-label]="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      <i
+        *ngIf="theme === 'dark'"
+        class="fas fa-sun text-sm transition-transform duration-300 group-hover:rotate-45"
+        aria-hidden="true"
+      ></i>
+      <i
+        *ngIf="theme === 'light'"
+        class="fas fa-moon text-sm transition-transform duration-300"
+        aria-hidden="true"
+      ></i>
+    </button>
+
     <!-- ==================== MOBILE TOGGLE ==================== -->
     <div class="flex shrink-0 lg:hidden">
       <button

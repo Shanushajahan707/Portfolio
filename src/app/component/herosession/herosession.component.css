@@ -40,8 +40,8 @@
 
 /* Social buttons */
 .social-link {
-  border: 1px solid rgba(38, 52, 73, 0.95);
-  background: rgba(23, 36, 58, 0.55);
+  border: 1px solid var(--surface-border-strong);
+  background: var(--surface-fill);
   color: var(--color-muted);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -57,7 +57,7 @@
   transform: translateY(-2px);
   border-color: rgba(34, 211, 238, 0.35);
   background: rgba(34, 211, 238, 0.08);
-  color: #a5f3fc;
+  color: var(--color-accent-teal-soft);
   box-shadow: 0 10px 24px -16px rgba(34, 211, 238, 0.55);
 }
 

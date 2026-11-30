@@ -1,8 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <title>Shanu Shajahan — Full-Stack Developer | Angular, Node.js, MongoDB</title>
+    <script>
+      (function () {
+        var theme = localStorage.getItem("portfolio-theme");
+        if (!theme) {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>Shanu Shajahan — Full-Stack Developer </title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080D1A" media="(prefers-color-scheme: dark)" />
