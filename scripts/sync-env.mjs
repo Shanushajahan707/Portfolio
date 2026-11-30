@@ -1,0 +1,37 @@
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+function loadEnv(file) {
+  try {
+    return Object.fromEntries(
+      readFileSync(file, 'utf8')
+        .split(/\r?\n/)
+        .filter((line) => line && !line.startsWith('#') && line.includes('='))
+        .map((line) => {
+          const idx = line.indexOf('=');
+          return [line.slice(0, idx).trim(), line.slice(idx + 1).trim()];
+        })
+    );
+  } catch {
+    return {};
+  }
+}
+
+const env = loadEnv(join(root, '.env'));
+const outDir = join(root, 'src', 'environments');
+mkdirSync(outDir, { recursive: true });
+
+const content = `// AUTO-GENERATED from .env by scripts/sync-env.mjs — do not edit.
+export const environment = {
+  production: ${process.env.NODE_ENV === 'production'},
+  counterApiKey: ${JSON.stringify(env.COUNTER_API_KEY ?? '')},
+  counterWorkspace: ${JSON.stringify(env.COUNTER_WORKSPACE ?? 'shanushajahan')},
+  counterName: ${JSON.stringify(env.COUNTER_NAME ?? 'portfolio-visits')},
+};
+`;
+
+writeFileSync(join(outDir, 'environment.ts'), content);
+console.log('src/environments/environment.ts generated from .env');

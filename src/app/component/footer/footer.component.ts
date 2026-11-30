@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-footer',
@@ -9,18 +10,12 @@ import { Component, OnInit, ChangeDetectionStrategy, ChangeDetectorRef } from '@
 })
 export class FooterComponent implements OnInit {
 
-  // CounterAPI (https://counterapi.dev) — create a free workspace and paste
-  // the values below. The counter stays hidden until a key is configured.
-  private readonly counterWorkspace = 'shanushajahan';
-  private readonly counterName = 'portfolio-visits';
-  private readonly counterApiKey = '';
-
   visitorCount: number | null = null;
 
   constructor(private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
-    if (this.counterApiKey) {
+    if (environment.counterApiKey) {
       this.trackVisit();
     }
   }
@@ -30,8 +25,8 @@ export class FooterComponent implements OnInit {
   }
 
   private async trackVisit() {
-    const headers = { Authorization: `Bearer ${this.counterApiKey}` };
-    const base = `https://api.counterapi.dev/v2/${this.counterWorkspace}/${this.counterName}`;
+    const headers = { Authorization: `Bearer ${environment.counterApiKey}` };
+    const base = `https://api.counterapi.dev/v2/${environment.counterWorkspace}/${environment.counterName}`;
 
     try {
       await fetch(`${base}/up`, { headers });
