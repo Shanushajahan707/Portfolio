@@ -12,7 +12,7 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
   isMobileMenuOpen = false;
   scrollProgress = 0;
   currentSection = 'home';
-  theme: 'dark' | 'light' = 'dark';
+  theme: 'dark' | 'ember' = 'dark';
 
   private resizeListener?: () => void;
   private sectionObserver?: IntersectionObserver;
@@ -21,12 +21,12 @@ export class NavbarComponent implements OnInit, OnDestroy, AfterViewInit {
 
   ngOnInit() {
     this.theme =
-      (document.documentElement.dataset['theme'] as 'dark' | 'light') || 'dark';
+      (document.documentElement.dataset['theme'] as 'dark' | 'ember') || 'dark';
     this.setupResizeListener();
   }
 
   toggleTheme() {
-    this.theme = this.theme === 'dark' ? 'light' : 'dark';
+    this.theme = this.theme === 'dark' ? 'ember' : 'dark';
     document.documentElement.dataset['theme'] = this.theme;
     localStorage.setItem('portfolio-theme', this.theme);
     this.cdr.detectChanges();

@@ -5,11 +5,8 @@
     <script>
       (function () {
         var theme = localStorage.getItem("portfolio-theme");
-        if (!theme) {
-          theme = window.matchMedia("(prefers-color-scheme: light)").matches
-            ? "light"
-            : "dark";
-        }
+        if (theme === "light") theme = "ember";
+        if (theme !== "dark" && theme !== "ember") theme = "dark";
         document.documentElement.dataset.theme = theme;
       })();
     </script>
@@ -17,8 +14,8 @@
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080D1A" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#17120E" media="(prefers-color-scheme: light)" />
+    <meta name="color-scheme" content="dark" />
     <meta
       name="description"
       content="Shanu Shajahan — MEAN stack developer building modern, scalable web applications with Angular, Node.js, Express, MongoDB, and TypeScript. View projects, skills, and get in touch."
