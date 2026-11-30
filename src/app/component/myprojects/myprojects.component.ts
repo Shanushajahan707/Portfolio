@@ -29,7 +29,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'Belles Avenue',
-      image: '/bellesavenue.png',
+      image: '/bellesavenue.webp',
       description:
         'Belles Avenue, a fashion and beauty shop. Built with Angular, Tailwind CSS, and integrated with a digital billing system.',
       liveDemo: 'https://bellesavenue.vercel.app',
@@ -56,7 +56,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'Live Streaming Platform',
-      image: '/capturelive.png',
+      image: '/capturelive.webp',
       description:
         'A one-to-many live streaming platform using WebRTC, Angular 17, and Node.js.',
       liveDemo: 'https://capture-live.vercel.app/',
@@ -65,7 +65,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'Weather App',
-      image: '/weather_touch.png',
+      image: '/weather_touch.webp',
       description:
         'A real-time weather application using OpenWeather API and Angular.',
       liveDemo: 'https://weather-touch.vercel.app/login',
@@ -74,7 +74,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'E-Commerce Platform',
-      image: '/ecart.png',
+      image: '/ecart.webp',
       description:
         'A dynamic e-commerce site with OTP authentication and payment integration.',
       liveDemo: 'https://onlineecart.onrender.com',
@@ -83,7 +83,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'MEAN Auth App',
-      image: '/meanauth.png',
+      image: '/meanauth.webp',
       description:
         'A secure authentication system with JWT, Angular Router, and Ngrx Toolkit.',
       liveDemo: '',
@@ -92,7 +92,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'Netflix Clone',
-      image: '/netflix_clone.png',
+      image: '/netflix_clone.webp',
       description: 'A Netflix-like streaming platform built using Angular.',
       liveDemo: '',
       github: 'https://github.com/Shanushajahan707/Netflix-Clone-Angular',
@@ -100,7 +100,7 @@ export class MyprojectsComponent {
     },
     {
       title: 'Welfare Organization System',
-      image: '/welfare_organization_mgnt.png',
+      image: '/welfare_organization_mgnt.webp',
       description: 'A management system for welfare organizations in Kerala.',
       liveDemo: '',
       github:

@@ -20,7 +20,15 @@ function loadEnv(file) {
   }
 }
 
-const env = loadEnv(join(root, '.env'));
+// .env values apply locally; real environment variables (e.g. Vercel)
+// take precedence so deployments can inject secrets without a .env file.
+const fileEnv = loadEnv(join(root, '.env'));
+const pick = (key, fallback) => process.env[key] ?? fileEnv[key] ?? fallback;
+const env = {
+  COUNTER_API_KEY: pick('COUNTER_API_KEY', ''),
+  COUNTER_WORKSPACE: pick('COUNTER_WORKSPACE', 'shanushajahan'),
+  COUNTER_NAME: pick('COUNTER_NAME', 'portfolio-visits'),
+};
 const outDir = join(root, 'src', 'environments');
 mkdirSync(outDir, { recursive: true });
 
