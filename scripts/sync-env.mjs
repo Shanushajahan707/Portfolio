@@ -26,8 +26,8 @@ const fileEnv = loadEnv(join(root, '.env'));
 const pick = (key, fallback) => process.env[key] ?? fileEnv[key] ?? fallback;
 const env = {
   COUNTER_API_KEY: pick('COUNTER_API_KEY', ''),
-  COUNTER_WORKSPACE: pick('COUNTER_WORKSPACE', 'shanushajahan'),
-  COUNTER_NAME: pick('COUNTER_NAME', 'portfolio-visits-1'),
+  COUNTER_WORKSPACE: pick('COUNTER_WORKSPACE', 'portfolio-visits-1'),
+  COUNTER_NAME: pick('COUNTER_NAME', 'shanushajahan'),
 };
 const outDir = join(root, 'src', 'environments');
 mkdirSync(outDir, { recursive: true });
@@ -36,8 +36,8 @@ const content = `// AUTO-GENERATED from .env by scripts/sync-env.mjs — do not 
 export const environment = {
   production: ${process.env.NODE_ENV === 'production'},
   counterApiKey: ${JSON.stringify(env.COUNTER_API_KEY ?? '')},
-  counterWorkspace: ${JSON.stringify(env.COUNTER_WORKSPACE ?? 'shanushajahan')},
-  counterName: ${JSON.stringify(env.COUNTER_NAME ?? 'portfolio-visits-1')},
+  counterWorkspace: ${JSON.stringify(env.COUNTER_WORKSPACE ?? 'portfolio-visits-1')},
+  counterName: ${JSON.stringify(env.COUNTER_NAME ?? 'shanushajahan')},
 };
 `;
 

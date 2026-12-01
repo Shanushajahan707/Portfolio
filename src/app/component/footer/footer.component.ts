@@ -15,7 +15,7 @@ export class FooterComponent implements OnInit {
   constructor(private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
-    if (environment.counterApiKey) {
+    if (environment.counterWorkspace && environment.counterName) {
       this.trackVisit();
     }
   }
@@ -25,7 +25,10 @@ export class FooterComponent implements OnInit {
   }
 
   private async trackVisit() {
-    const headers = { Authorization: `Bearer ${environment.counterApiKey}` };
+    const headers: Record<string, string> = {};
+    if (environment.counterApiKey) {
+      headers['Authorization'] = `Bearer ${environment.counterApiKey}`;
+    }
     const base = `https://api.counterapi.dev/v2/${environment.counterWorkspace}/${environment.counterName}`;
 
     try {
@@ -34,7 +37,7 @@ export class FooterComponent implements OnInit {
       if (!res.ok) return;
 
       const data = await res.json();
-      const count = data?.count ?? data?.value;
+      const count = data?.data?.up_count ?? data?.count ?? data?.value;
       if (typeof count === 'number') {
         this.visitorCount = count;
         this.cdr.detectChanges();
