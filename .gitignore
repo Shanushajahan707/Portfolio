@@ -39,6 +39,7 @@ testem.log
 
 # Environment / secrets
 .env
+src/environments/environment.ts
 
 # System files
 .DS_Store

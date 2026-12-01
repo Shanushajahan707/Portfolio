@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "env": "node scripts/sync-env.mjs",
+    "prepare": "node scripts/sync-env.mjs",
     "prestart": "node scripts/sync-env.mjs",
     "prebuild": "node scripts/sync-env.mjs",
     "prewatch": "node scripts/sync-env.mjs",

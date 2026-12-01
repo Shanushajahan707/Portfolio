@@ -102,7 +102,7 @@ cp .env.example .env
 
 | Variable | Description |
 | --- | --- |
-| `COUNTER_API_KEY` | CounterAPI key from https://counterapi.dev (leave empty to hide the counter) |
+| `COUNTER_API_KEY` | CounterAPI key — only needed for private counters. Leave empty for public counters (browser CORS blocks the `Authorization` header) |
 | `COUNTER_WORKSPACE` | Your CounterAPI workspace name |
 | `COUNTER_NAME` | Counter identifier (e.g. `portfolio-visits`) |
 
