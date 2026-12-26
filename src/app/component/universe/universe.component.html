@@ -1,0 +1,206 @@
+<section
+  #section
+  id="universe"
+  class="section-shell section-universe px-5 py-[var(--section-y)] sm:px-6 lg:px-8"
+  aria-labelledby="universe-heading"
+>
+  <div class="aurora-field" aria-hidden="true"></div>
+  <div class="grid-overlay absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl">
+    <!-- ========================================================= -->
+    <!-- HEADER -->
+    <!-- ========================================================= -->
+
+    <div
+      class="mx-auto mb-12 max-w-3xl text-center sm:mb-16"
+      data-aos="fade-up"
+      data-aos-duration="900"
+    >
+      <span class="eyebrow-pill mb-5">Project Universe</span>
+
+      <h2
+        id="universe-heading"
+        class="section-heading text-4xl sm:text-5xl md:text-6xl"
+      >
+        Beyond the
+        <span class="text-aurora">highlights.</span>
+      </h2>
+
+      <p
+        class="mx-auto mt-6 max-w-2xl text-base font-light leading-7 text-muted sm:text-lg sm:leading-8"
+      >
+        The projects above are only the surface. Inside Project Universe —
+        documentation, architecture maps, guided tours, playgrounds, and an
+        interactive 3D city — the full picture lives.
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- PROJECT PREVIEW GRID -->
+    <!-- ========================================================= -->
+
+    <div
+      *ngIf="state === 'ready'"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      role="list"
+      aria-label="More projects in Project Universe"
+    >
+      <a
+        *ngFor="let project of projects; let i = index"
+        [href]="projectUrl(project)"
+        target="_blank"
+        rel="noopener noreferrer"
+        role="listitem"
+        class="universe-card group surface surface-hover flex flex-col rounded-2xl p-5 sm:p-6"
+        data-aos="fade-up"
+        [attr.data-aos-delay]="i * 60"
+        data-aos-duration="500"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <span
+            class="universe-index font-mono text-[10px] font-semibold tracking-wider"
+            aria-hidden="true"
+          >
+            {{ (i + 1).toString().padStart(2, '0') }}
+          </span>
+
+          <span
+            class="inline-flex items-center gap-2 rounded-full border border-hairline bg-night-soft/60 px-3 py-1 text-[10px] font-medium text-muted"
+          >
+            <span
+              class="h-1.5 w-1.5 rounded-full"
+              [style.background-color]="accentFor(project)"
+              aria-hidden="true"
+            ></span>
+            {{ label(project.category) || 'Project' }}
+          </span>
+        </div>
+
+        <h3
+          class="mt-4 font-display text-lg font-semibold leading-snug tracking-tight text-ink transition-colors duration-300 group-hover:text-accent-teal-soft"
+        >
+          {{ project.title }}
+        </h3>
+
+        <p class="mt-1.5 line-clamp-2 text-sm leading-6 text-muted">
+          {{ project.tagline || project.shortDescription }}
+        </p>
+
+        <div
+          *ngIf="techNames(project).length"
+          class="mt-4 flex flex-wrap gap-1.5"
+        >
+          <span
+            *ngFor="let tech of techNames(project)"
+            class="tag"
+          >
+            {{ tech }}
+          </span>
+        </div>
+
+        <div class="mt-auto flex items-center justify-between gap-3 pt-5">
+          <span
+            class="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-muted/70"
+          >
+            {{ label(project.status) }}
+          </span>
+
+          <span
+            class="inline-flex items-center gap-1.5 text-xs font-medium text-accent-teal"
+          >
+            Open story
+            <i
+              class="fas fa-arrow-up-right-from-square text-[9px] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            ></i>
+          </span>
+        </div>
+      </a>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- LOADING SKELETON -->
+    <!-- ========================================================= -->
+
+    <div
+      *ngIf="state === 'loading'"
+      class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      aria-hidden="true"
+    >
+      <div
+        *ngFor="let slot of skeletonSlots"
+        class="universe-skeleton surface rounded-2xl p-5 sm:p-6"
+      >
+        <div class="flex items-center justify-between">
+          <div class="universe-skeleton-line h-3 w-8 rounded"></div>
+          <div class="universe-skeleton-line h-5 w-20 rounded-full"></div>
+        </div>
+        <div class="universe-skeleton-line mt-5 h-5 w-3/4 rounded"></div>
+        <div class="universe-skeleton-line mt-2.5 h-4 w-full rounded"></div>
+        <div class="universe-skeleton-line mt-2 h-4 w-2/3 rounded"></div>
+        <div class="mt-5 flex gap-1.5">
+          <div class="universe-skeleton-line h-6 w-14 rounded-md"></div>
+          <div class="universe-skeleton-line h-6 w-16 rounded-md"></div>
+          <div class="universe-skeleton-line h-6 w-12 rounded-md"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- UNAVAILABLE / EMPTY -->
+    <!-- ========================================================= -->
+
+    <div
+      *ngIf="state === 'unavailable'"
+      class="surface mx-auto max-w-2xl rounded-2xl px-6 py-8 text-center sm:px-10"
+      role="status"
+    >
+      <span class="icon-tile mx-auto h-11 w-11">
+        <i class="fas fa-satellite-dish text-sm" aria-hidden="true"></i>
+      </span>
+      <p class="mt-4 text-sm leading-6 text-muted">
+        The universe is unreachable right now — the archive may be waking up.
+        You can still explore it directly.
+      </p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- GATEWAY ACTIONS -->
+    <!-- ========================================================= -->
+
+    <div
+      class="mt-12 flex flex-col items-center justify-center gap-3 sm:mt-14 sm:flex-row"
+      data-aos="fade-up"
+      data-aos-duration="700"
+    >
+      <a
+        [href]="exploreUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary group w-full sm:w-auto"
+      >
+        <i class="fas fa-compass text-sm" aria-hidden="true"></i>
+        Explore all projects
+        <i
+          class="fas fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        ></i>
+      </a>
+
+      <a
+        [href]="worldUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary group w-full sm:w-auto"
+      >
+        <i class="fas fa-city text-accent-violet" aria-hidden="true"></i>
+        Enter the 3D world
+      </a>
+    </div>
+
+    <p class="mt-6 text-center font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-muted/60">
+      Opens Project Universe in a new tab — the portfolio stays your home base
+    </p>
+  </div>
+</section>

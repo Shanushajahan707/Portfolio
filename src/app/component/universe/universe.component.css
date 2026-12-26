@@ -1,0 +1,84 @@
+/* =========================================================
+   Universe — Project Universe gateway
+   ========================================================= */
+
+.section-universe {
+  background: linear-gradient(
+    180deg,
+    var(--color-night) 0%,
+    var(--color-night-soft) 14%,
+    var(--color-night-soft) 86%,
+    var(--color-night) 100%
+  );
+  border-top: 1px solid color-mix(in srgb, var(--color-hairline) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-hairline) 55%, transparent);
+}
+
+.universe-card {
+  isolation: isolate;
+}
+
+.universe-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.5),
+    rgba(34, 211, 238, 0.4),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.universe-card:hover::before,
+.universe-card:focus-visible::before {
+  opacity: 1;
+}
+
+.universe-index {
+  color: var(--color-muted);
+  opacity: 0.55;
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.universe-card:hover .universe-index,
+.universe-card:focus-visible .universe-index {
+  color: var(--color-accent-violet);
+  opacity: 1;
+}
+
+/* Skeleton shimmer */
+
+.universe-skeleton {
+  min-height: 13rem;
+}
+
+.universe-skeleton-line {
+  background: var(--surface-fill-alt);
+  animation: universePulse 1.6s ease-in-out infinite;
+}
+
+@keyframes universePulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .universe-skeleton-line {
+    animation: none;
+  }
+}

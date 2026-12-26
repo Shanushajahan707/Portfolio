@@ -9,6 +9,7 @@ import { AboutComponent } from './component/about/about.component';
 import { MyprojectsComponent } from './component/myprojects/myprojects.component';
 import { SkillsComponent } from './component/skills/skills.component';
 import { FooterComponent } from './component/footer/footer.component';
+import { UniverseComponent } from './component/universe/universe.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,8 @@ import { FooterComponent } from './component/footer/footer.component';
     AboutComponent,
     MyprojectsComponent,
     SkillsComponent,
-    FooterComponent
+    FooterComponent,
+    UniverseComponent
   ],
   imports: [
     BrowserModule,
