@@ -28,6 +28,8 @@ const env = {
   COUNTER_API_KEY: pick('COUNTER_API_KEY', ''),
   COUNTER_WORKSPACE: pick('COUNTER_WORKSPACE', 'portfolio-visits-1'),
   COUNTER_NAME: pick('COUNTER_NAME', 'shanushajahan'),
+  UNIVERSE_API_URL: pick('UNIVERSE_API_URL', 'https://shanubuildfolio.onrender.com'),
+  UNIVERSE_URL: pick('UNIVERSE_URL', 'https://shanubuildfolio.vercel.app'),
 };
 const outDir = join(root, 'src', 'environments');
 mkdirSync(outDir, { recursive: true });
@@ -38,6 +40,8 @@ export const environment = {
   counterApiKey: ${JSON.stringify(env.COUNTER_API_KEY ?? '')},
   counterWorkspace: ${JSON.stringify(env.COUNTER_WORKSPACE ?? 'portfolio-visits-1')},
   counterName: ${JSON.stringify(env.COUNTER_NAME ?? 'shanushajahan')},
+  universeApiUrl: ${JSON.stringify(env.UNIVERSE_API_URL ?? 'https://shanubuildfolio.onrender.com')},
+  universeUrl: ${JSON.stringify(env.UNIVERSE_URL ?? 'https://shanubuildfolio.vercel.app')},
 };
 `;
 

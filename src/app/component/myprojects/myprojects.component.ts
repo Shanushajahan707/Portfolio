@@ -82,15 +82,6 @@ export class MyprojectsComponent {
       type: 'Web Application',
     },
     {
-      title: 'MEAN Auth App',
-      image: '/meanauth.webp',
-      description:
-        'A secure authentication system with JWT, Angular Router, and Ngrx Toolkit.',
-      liveDemo: '',
-      github: 'https://github.com/Shanushajahan707/Mean-Auth-App',
-      type: 'Web Application',
-    },
-    {
       title: 'Netflix Clone',
       image: '/netflix_clone.webp',
       description: 'A Netflix-like streaming platform built using Angular.',
